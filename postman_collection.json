@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "Chat App Backend",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Collection for Room creation/join/info endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Ping",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/ping",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ping"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Room",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomName\": \"General Chat\",\n  \"expiresInMinutes\": 60,\n  \"maxUsers\": 50\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/room/create",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "room",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Join Room",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomId\": \"<roomId-from-create>\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/room/join",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "room",
+            "join"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Room Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/room/info/:roomId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "room",
+            "info",
+            ":roomId"
+          ],
+          "variable": [
+            {
+              "key": "roomId",
+              "value": "<roomId-from-create>"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": []
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": []
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    }
+  ]
+}
